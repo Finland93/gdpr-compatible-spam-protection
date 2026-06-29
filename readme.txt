@@ -2,7 +2,7 @@
 Contributors: finland93
 Tags: spam, turnstile, captcha, honeypot, gdpr
 Requires at least: 5.0
-Tested up to: 6.6
+Tested up to: 7.0
 Requires PHP: 7.4
 Stable tag: 1.0
 License: GPLv2 or later

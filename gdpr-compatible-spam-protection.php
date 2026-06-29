@@ -4,6 +4,8 @@
  * Plugin URI: https://github.com/Finland93/gdpr-compatible-spam-protection
  * Description: GDPR-friendly, cookieless spam protection for comments, login, registration, lost password and WooCommerce using Cloudflare Turnstile and a honeypot. No tracking cookies, no consent banner required.
  * Version: 1.0
+ * Requires at least: 5.0
+ * Requires PHP: 7.4
  * Author: Finland93
  * Author URI: https://github.com/Finland93
  * License: GPLv2 or later
