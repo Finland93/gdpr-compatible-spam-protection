@@ -18,8 +18,7 @@ define( 'GDPR_CSP_VERSION', '1.0' );
 
 class GDPR_Compatible_Spam_Protection {
 
-	const OPTION    = 'gdpr_csp_settings';
-	const TEXTDOMAIN = 'gdpr-compatible-spam-protection';
+	const OPTION = 'gdpr_csp_settings';
 
 	private static $instance = null;
 	private $settings;
@@ -87,8 +86,8 @@ class GDPR_Compatible_Spam_Protection {
 
 	public function add_settings_page() {
 		add_options_page(
-			__( 'GDPR Spam Protection', self::TEXTDOMAIN ),
-			__( 'GDPR Spam Protection', self::TEXTDOMAIN ),
+			__( 'GDPR Spam Protection', 'gdpr-compatible-spam-protection' ),
+			__( 'GDPR Spam Protection', 'gdpr-compatible-spam-protection' ),
 			'manage_options',
 			'gdpr-csp',
 			array( $this, 'render_settings_page' )
@@ -137,7 +136,7 @@ class GDPR_Compatible_Spam_Protection {
 
 	public function settings_link( $links ) {
 		$url  = admin_url( 'options-general.php?page=gdpr-csp' );
-		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', self::TEXTDOMAIN ) . '</a>';
+		$link = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'gdpr-compatible-spam-protection' ) . '</a>';
 		array_unshift( $links, $link );
 		return $links;
 	}
@@ -150,58 +149,58 @@ class GDPR_Compatible_Spam_Protection {
 		$wc = class_exists( 'WooCommerce' );
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'GDPR Compatible Spam Protection', self::TEXTDOMAIN ); ?></h1>
+			<h1><?php esc_html_e( 'GDPR Compatible Spam Protection', 'gdpr-compatible-spam-protection' ); ?></h1>
 			<p>
-				<?php esc_html_e( 'Cookieless, GDPR-friendly spam protection using Cloudflare Turnstile and a honeypot.', self::TEXTDOMAIN ); ?>
-				<a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" rel="noopener"><?php esc_html_e( 'Get your Turnstile keys here.', self::TEXTDOMAIN ); ?></a>
+				<?php esc_html_e( 'Cookieless, GDPR-friendly spam protection using Cloudflare Turnstile and a honeypot.', 'gdpr-compatible-spam-protection' ); ?>
+				<a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" rel="noopener"><?php esc_html_e( 'Get your Turnstile keys here.', 'gdpr-compatible-spam-protection' ); ?></a>
 			</p>
 
 			<form method="post" action="options.php">
 				<?php settings_fields( 'gdpr_csp_group' ); ?>
 
-				<h2><?php esc_html_e( 'Cloudflare Turnstile keys', self::TEXTDOMAIN ); ?></h2>
+				<h2><?php esc_html_e( 'Cloudflare Turnstile keys', 'gdpr-compatible-spam-protection' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="gdpr_csp_site_key"><?php esc_html_e( 'Site Key', self::TEXTDOMAIN ); ?></label></th>
+						<th scope="row"><label for="gdpr_csp_site_key"><?php esc_html_e( 'Site Key', 'gdpr-compatible-spam-protection' ); ?></label></th>
 						<td><input name="<?php echo esc_attr( self::OPTION ); ?>[site_key]" id="gdpr_csp_site_key" type="text" class="regular-text" value="<?php echo esc_attr( $s['site_key'] ); ?>" autocomplete="off"></td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="gdpr_csp_secret_key"><?php esc_html_e( 'Secret Key', self::TEXTDOMAIN ); ?></label></th>
+						<th scope="row"><label for="gdpr_csp_secret_key"><?php esc_html_e( 'Secret Key', 'gdpr-compatible-spam-protection' ); ?></label></th>
 						<td>
 							<input name="<?php echo esc_attr( self::OPTION ); ?>[secret_key]" id="gdpr_csp_secret_key" type="password" class="regular-text" value="<?php echo esc_attr( $s['secret_key'] ); ?>" autocomplete="new-password">
-							<p class="description"><?php esc_html_e( 'Keep the secret key private. Honeypot and the comment URL-field removal also work without these keys.', self::TEXTDOMAIN ); ?></p>
+							<p class="description"><?php esc_html_e( 'Keep the secret key private. Honeypot and the comment URL-field removal also work without these keys.', 'gdpr-compatible-spam-protection' ); ?></p>
 						</td>
 					</tr>
 				</table>
 
-				<h2><?php esc_html_e( 'Where to apply Turnstile', self::TEXTDOMAIN ); ?></h2>
+				<h2><?php esc_html_e( 'Where to apply Turnstile', 'gdpr-compatible-spam-protection' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<?php
-					$this->checkbox_row( 'protect_comments', __( 'Comment form', self::TEXTDOMAIN ) );
-					$this->checkbox_row( 'protect_login', __( 'Login form (wp-login.php)', self::TEXTDOMAIN ) );
-					$this->checkbox_row( 'protect_registration', __( 'Registration form', self::TEXTDOMAIN ) );
-					$this->checkbox_row( 'protect_lostpassword', __( 'Lost password form', self::TEXTDOMAIN ) );
+					$this->checkbox_row( 'protect_comments', __( 'Comment form', 'gdpr-compatible-spam-protection' ) );
+					$this->checkbox_row( 'protect_login', __( 'Login form (wp-login.php)', 'gdpr-compatible-spam-protection' ) );
+					$this->checkbox_row( 'protect_registration', __( 'Registration form', 'gdpr-compatible-spam-protection' ) );
+					$this->checkbox_row( 'protect_lostpassword', __( 'Lost password form', 'gdpr-compatible-spam-protection' ) );
 					$this->checkbox_row(
 						'protect_woocommerce',
-						__( 'WooCommerce login & registration', self::TEXTDOMAIN ),
-						$wc ? '' : __( 'WooCommerce is not active.', self::TEXTDOMAIN )
+						__( 'WooCommerce login & registration', 'gdpr-compatible-spam-protection' ),
+						$wc ? '' : __( 'WooCommerce is not active.', 'gdpr-compatible-spam-protection' )
 					);
 					?>
 				</table>
 
-				<h2><?php esc_html_e( 'Comment options', self::TEXTDOMAIN ); ?></h2>
+				<h2><?php esc_html_e( 'Comment options', 'gdpr-compatible-spam-protection' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<?php
-					$this->checkbox_row( 'enable_honeypot', __( 'Add a honeypot field to the comment form', self::TEXTDOMAIN ) );
-					$this->checkbox_row( 'remove_url_field', __( 'Remove the website (URL) field from comments', self::TEXTDOMAIN ), __( 'Prevents backlink spam.', self::TEXTDOMAIN ) );
-					$this->checkbox_row( 'skip_logged_in', __( 'Skip Turnstile for logged-in users on comments', self::TEXTDOMAIN ) );
+					$this->checkbox_row( 'enable_honeypot', __( 'Add a honeypot field to the comment form', 'gdpr-compatible-spam-protection' ) );
+					$this->checkbox_row( 'remove_url_field', __( 'Remove the website (URL) field from comments', 'gdpr-compatible-spam-protection' ), __( 'Prevents backlink spam.', 'gdpr-compatible-spam-protection' ) );
+					$this->checkbox_row( 'skip_logged_in', __( 'Skip Turnstile for logged-in users on comments', 'gdpr-compatible-spam-protection' ) );
 					?>
 				</table>
 
-				<h2><?php esc_html_e( 'Appearance', self::TEXTDOMAIN ); ?></h2>
+				<h2><?php esc_html_e( 'Appearance', 'gdpr-compatible-spam-protection' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="gdpr_csp_theme"><?php esc_html_e( 'Widget theme', self::TEXTDOMAIN ); ?></label></th>
+						<th scope="row"><label for="gdpr_csp_theme"><?php esc_html_e( 'Widget theme', 'gdpr-compatible-spam-protection' ); ?></label></th>
 						<td>
 							<select name="<?php echo esc_attr( self::OPTION ); ?>[widget_theme]" id="gdpr_csp_theme">
 								<?php foreach ( array( 'auto', 'light', 'dark' ) as $theme ) : ?>
@@ -211,27 +210,27 @@ class GDPR_Compatible_Spam_Protection {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="gdpr_csp_lang"><?php esc_html_e( 'Widget language', self::TEXTDOMAIN ); ?></label></th>
+						<th scope="row"><label for="gdpr_csp_lang"><?php esc_html_e( 'Widget language', 'gdpr-compatible-spam-protection' ); ?></label></th>
 						<td>
 							<input name="<?php echo esc_attr( self::OPTION ); ?>[widget_language]" id="gdpr_csp_lang" type="text" value="<?php echo esc_attr( $s['widget_language'] ); ?>" class="small-text">
-							<p class="description"><?php esc_html_e( 'Use "auto", or a code such as "fi" or "en".', self::TEXTDOMAIN ); ?></p>
+							<p class="description"><?php esc_html_e( 'Use "auto", or a code such as "fi" or "en".', 'gdpr-compatible-spam-protection' ); ?></p>
 						</td>
 					</tr>
 				</table>
 
-				<h2><?php esc_html_e( 'Advanced', self::TEXTDOMAIN ); ?></h2>
+				<h2><?php esc_html_e( 'Advanced', 'gdpr-compatible-spam-protection' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<?php
 					$this->checkbox_row(
 						'fail_open',
-						__( 'Fail open if Cloudflare cannot be reached', self::TEXTDOMAIN ),
-						__( 'If checked, submissions are allowed through to moderation when the verification server is unreachable, instead of being blocked.', self::TEXTDOMAIN )
+						__( 'Fail open if Cloudflare cannot be reached', 'gdpr-compatible-spam-protection' ),
+						__( 'If checked, submissions are allowed through to moderation when the verification server is unreachable, instead of being blocked.', 'gdpr-compatible-spam-protection' )
 					);
 					?>
 				</table>
 
 				<p class="description">
-					<?php esc_html_e( 'Lockout safety: to disable login/registration protection from outside the dashboard, define the constant GDPR_CSP_DISABLE_LOGIN as true in wp-config.php.', self::TEXTDOMAIN ); ?>
+					<?php esc_html_e( 'Lockout safety: to disable login/registration protection from outside the dashboard, define the constant GDPR_CSP_DISABLE_LOGIN as true in wp-config.php.', 'gdpr-compatible-spam-protection' ); ?>
 				</p>
 
 				<?php submit_button(); ?>
@@ -247,7 +246,7 @@ class GDPR_Compatible_Spam_Protection {
 			<td>
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $this->opt( $key ), 1 ); ?>>
-					<?php esc_html_e( 'Enabled', self::TEXTDOMAIN ); ?>
+					<?php esc_html_e( 'Enabled', 'gdpr-compatible-spam-protection' ); ?>
 				</label>
 				<?php if ( $desc ) : ?>
 					<p class="description"><?php echo esc_html( $desc ); ?></p>
@@ -275,17 +274,19 @@ class GDPR_Compatible_Spam_Protection {
 	}
 
 	public function enqueue_script() {
+		// phpcs:disable PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent, PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Cloudflare Turnstile is a third-party CAPTCHA service; its api.js is a live endpoint that must be served from challenges.cloudflare.com and cannot be bundled locally. Disclosed in readme.txt under "External services".
 		wp_enqueue_script(
 			'cf-turnstile',
 			'https://challenges.cloudflare.com/turnstile/v0/api.js',
 			array(),
-			null,
+			GDPR_CSP_VERSION,
 			true
 		);
+		// phpcs:enable PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent, PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 	}
 
 	private function message() {
-		return esc_html__( 'Spam protection check failed. Please try again, and make sure JavaScript is enabled.', self::TEXTDOMAIN );
+		return esc_html__( 'Spam protection check failed. Please try again, and make sure JavaScript is enabled.', 'gdpr-compatible-spam-protection' );
 	}
 
 	/**
@@ -293,6 +294,7 @@ class GDPR_Compatible_Spam_Protection {
 	 * Returns true on success (or fail-open on network error), false on spam.
 	 */
 	private function verify_token() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Token from a core/WooCommerce form (comment, login, registration); these flows carry no plugin nonce. The Turnstile token itself is the anti-bot proof and is validated server-side below.
 		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
 
 		if ( '' === $token ) {
@@ -347,7 +349,8 @@ class GDPR_Compatible_Spam_Protection {
 
 		// Scripts.
 		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_front' ) );
-		add_action( 'login_footer', array( $this, 'print_login_script' ) );
+		add_action( 'login_enqueue_scripts', array( $this, 'maybe_enqueue_login' ) );
+		add_filter( 'script_loader_tag', array( $this, 'async_turnstile' ), 10, 2 );
 
 		// Comments – honeypot and URL removal work even without Turnstile keys.
 		if ( $this->opt( 'remove_url_field' ) ) {
@@ -410,13 +413,20 @@ class GDPR_Compatible_Spam_Protection {
 		}
 	}
 
-	public function print_login_script() {
+	public function maybe_enqueue_login() {
 		if ( ! $this->turnstile_ready() ) {
 			return;
 		}
 		if ( $this->opt( 'protect_login' ) || $this->opt( 'protect_registration' ) || $this->opt( 'protect_lostpassword' ) ) {
-			echo '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' . "\n";
+			$this->enqueue_script();
 		}
+	}
+
+	public function async_turnstile( $tag, $handle ) {
+		if ( 'cf-turnstile' === $handle && false === strpos( $tag, ' async' ) ) {
+			$tag = str_replace( ' src=', ' async defer src=', $tag );
+		}
+		return $tag;
 	}
 
 	/* ---- Comments ---- */
@@ -428,16 +438,17 @@ class GDPR_Compatible_Spam_Protection {
 
 	public function honeypot_field() {
 		echo '<div aria-hidden="true" style="position:absolute!important;left:-9999px!important;top:-9999px!important;height:0;width:0;overflow:hidden;">'
-			. '<label for="gdpr_csp_hp">' . esc_html__( 'Leave this field empty', self::TEXTDOMAIN ) . '</label>'
+			. '<label for="gdpr_csp_hp">' . esc_html__( 'Leave this field empty', 'gdpr-compatible-spam-protection' ) . '</label>'
 			. '<input type="text" name="gdpr_csp_hp" id="gdpr_csp_hp" tabindex="-1" autocomplete="off" value="">'
 			. '</div>';
 	}
 
 	public function check_honeypot( $commentdata ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reading the honeypot field on the core comment form, which carries no plugin nonce; a non-empty value is itself the spam signal.
 		if ( ! empty( $_POST['gdpr_csp_hp'] ) ) {
 			wp_die(
-				esc_html__( 'Your comment was flagged as automated spam.', self::TEXTDOMAIN ),
-				esc_html__( 'Spam detected', self::TEXTDOMAIN ),
+				esc_html__( 'Your comment was flagged as automated spam.', 'gdpr-compatible-spam-protection' ),
+				esc_html__( 'Spam detected', 'gdpr-compatible-spam-protection' ),
 				array(
 					'response'  => 403,
 					'back_link' => true,
@@ -458,7 +469,7 @@ class GDPR_Compatible_Spam_Protection {
 		if ( ! $this->verify_token() ) {
 			wp_die(
 				wp_kses_post( $this->message() ),
-				esc_html__( 'Spam detected', self::TEXTDOMAIN ),
+				esc_html__( 'Spam detected', 'gdpr-compatible-spam-protection' ),
 				array(
 					'response'  => 403,
 					'back_link' => true,
@@ -474,6 +485,7 @@ class GDPR_Compatible_Spam_Protection {
 		if ( ! $this->is_protected_login_context() ) {
 			return $user;
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Detecting a wp-login.php credentials POST inside the core 'authenticate' filter; the login form intentionally has no nonce. Turnstile verification follows.
 		if ( ! isset( $_POST['log'] ) ) { // Not a credentials form submit.
 			return $user;
 		}
